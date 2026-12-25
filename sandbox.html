@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'">
+<script>
+addEventListener('message', event=>{
+  if (event.source !== parent) return;
+  const source = `onmessage = ({data})=>{
+    try {
+      const result = (0,eval)(data);
+      if (result === undefined || (typeof result === 'number' && !Number.isFinite(result))) throw Error('Нет конечного результата');
+      postMessage(String(JSON.stringify(result)).slice(0,2000));
+    } catch(e) { postMessage('ERROR: '+e.message); }
+  }`;
+  const worker = new Worker(URL.createObjectURL(new Blob([source],{type:'text/javascript'})));
+  function done(value){worker.terminate(); parent.postMessage(value,'*')}
+  worker.onmessage = e=>done(typeof e.data==='string'?e.data:'ERROR: invalid result');
+  worker.onerror = ()=>done('ERROR: worker');
+  setTimeout(()=>done('ERROR: timeout'),1500);
+  worker.postMessage(event.data);
+},{once:true});
+</script>

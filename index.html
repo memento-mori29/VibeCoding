@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контур · Ollama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#264e44" stroke-width="3"><circle cx="15" cy="20" r="12"/><circle cx="25" cy="20" r="12"/></svg>
+<strong>Контур</strong><span id="status" role="status">Подключение…</span>
+<button id="reset">＋ Новый чат</button>
+</header>
+<main>
+<section>
+<div class="bar"><h2>Диалог</h2><select aria-label="Модель Ollama" id="model"></select><button title="Обновить модели" id="refresh">↻</button></div>
+<div id="messages" aria-live="polite"></div>
+<div class="examples"><button id="math">17 × 19 ↗</button><button id="letters">Буквы в «миссисипи» ↗</button></div>
+<div class="box"><textarea id="prompt" rows="3" placeholder="Напиши вопрос…" aria-label="Вопрос"></textarea>
+<div class="bar"><label><input id="allowTools" type="checkbox" checked> Разрешить run_js</label><button id="send">Отправить ↑</button></div></div>
+</section>
+<aside>
+<div class="bar"><h2>Ход выполнения</h2><small>POST /api/chat</small></div>
+<div id="verdict" role="status">Ожидаю вопрос</div>
+<div id="log"><p>Здесь появятся запросы к модели, код инструмента и результат. Нажми на шаг, чтобы раскрыть JSON.</p></div>
+</aside>
+</main>
+<script type="module" src="js/app.js"></script>
+</body></html>
